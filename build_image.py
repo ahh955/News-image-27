@@ -117,9 +117,10 @@ LEAD_STORIES = [
         "scene": "storm",
         "tag": "REPORTED",
         "city": "NEW YORK",
-        "head": "STORM CUTS POWER TO 500,000",
-        "body": ("A Thanksgiving storm cut power to 500,000 people. Gusts "
-                 "of 56 mph hit LaGuardia; flights were cancelled."),
+        "head": "STORM CUTS POWER TO 1M",
+        "body": ("A Thanksgiving storm left nearly a million customers "
+                 "without power. Gusts of 70 mph hit the East Coast; "
+                 "flights were cancelled."),
     },
 ]
 
@@ -318,7 +319,7 @@ def paint_storm_scene(canvas, x0, y0, w, h):
     # lightning bolt with a branch
     lx = x0 + w - 64
     canvas.polygon([(lx, y0 + 46), (lx - 14, y0 + 82), (lx - 2, y0 + 82),
-                    (lx - 12, y0 + 108), (lx + 12, y0 + 72), (lx, y0 + 72)],
+                    (lx - 12, y0 + 94), (lx + 12, y0 + 72), (lx, y0 + 72)],
                    fill=(250, 204, 21))
     canvas.line([lx - 8, y0 + 62, lx - 24, y0 + 74], fill=(250, 204, 21), width=3)
     # skyline silhouette with a few lit windows
@@ -357,11 +358,11 @@ def paint_storm_scene(canvas, x0, y0, w, h):
         canvas.line([px, y0 + 78, px, y0 + h - 14], fill=(22, 22, 22), width=4)
         canvas.line([px - 13, y0 + 82, px + 13, y0 + 82], fill=(22, 22, 22),
                     width=3)
-    canvas.arc([x0 + 30, y0 + 70, x0 + 150, y0 + 110], start=15, end=165,
+    canvas.arc([x0 + 30, y0 + 70, x0 + 150, y0 + 96], start=15, end=165,
                fill=(22, 22, 22), width=2)
-    canvas.arc([x0 + 150, y0 + 70, x0 + 270, y0 + 110], start=15, end=165,
+    canvas.arc([x0 + 150, y0 + 70, x0 + 270, y0 + 96], start=15, end=165,
                fill=(22, 22, 22), width=2)
-    canvas.line([x0 + 270, y0 + 88, x0 + 282, y0 + 104], fill=(22, 22, 22),
+    canvas.line([x0 + 270, y0 + 88, x0 + 282, y0 + 94], fill=(22, 22, 22),
                 width=2)
     # fallen tree, trunk diagonal, foliage blob
     canvas.line([x0 + w - 96, y0 + h - 16, x0 + w - 52, y0 + h - 44],
@@ -436,47 +437,49 @@ MAP_DOTS = [
 NUMBER_CELLS = [
     ("2", "Italians killed\nin Kuwait"),
     ("16", "bodies found in\nWest Java mine"),
-    ("500,000+", "without power\nin US storm"),
+    ("1M", "customers without\npower in US storm"),
     ("\u20ac45B", "Ukraine loan\non the table"),
     ("57m", "fake emergency\ncalls in Nigeria"),
-    ("242%", "Venezuela debt\nas share of GDP"),
+    ("65", "NZ coalition seats\none short of majority"),
 ]
 
 # (number, headline, label, city, section) -- ALSO ON, in reading order
 ALSO_ITEMS = [
-    (4, "Judge: FCC broke law on ABC", "REPORTED", "WASHINGTON", "POLITICS"),
-    (5, "Escaped inmate hunt goes on", "REPORTED", "NEW MEXICO", "WORLD"),
-    (6, "Steelers cut Aaron Rodgers", "CONFIRMED", "PITTSBURGH", "SPORT"),
-    (7, "Black Friday deals deepen", "REPORTED", "NEW YORK", "BUSINESS"),
-    (8, "AI models keep hack skills", "REPORTED", "SAN FRANCISCO", "TECH"),
-    (9, "Goldman warns $17B GPU rent", "REPORTED", "NEW YORK", "BUSINESS"),
-    (10, "US to end $4B Israel aid", "REPORTED", "WASHINGTON", "POLITICS"),
-    (11, "UK migration hits 1997 low", "REPORTED", "LONDON", "POLITICS"),
-    (12, "Knifeman guilty on 14 counts", "CONFIRMED", "HUNTINGDON", "WORLD"),
-    (13, "Lille end Bayern unbeaten run", "CONFIRMED", "LILLE", "SPORT"),
-    (14, "French students plan protests", "REPORTED", "PARIS", "POLITICS"),
-    (15, "M\u00e9lenchon heads to Berlin", "REPORTED", "BERLIN", "POLITICS"),
-    (16, "EU court sets cage timeline", "OFFICIAL", "LUXEMBOURG", "WORLD"),
-    (17, "Chess Game 3 ends in draw", "ONGOING", "GENEVA", "SPORT"),
-    (18, "NZ final count due today", "REPORTED", "WELLINGTON", "POLITICS"),
-    (19, "Mayon eruption fears grow", "REPORTED", "MANILA", "WORLD"),
-    (20, "Bench must confirm seizures", "CONFIRMED", "NEW DELHI", "WORLD"),
-    (21, "Gill wins toss; Brar debuts", "CONFIRMED", "CHRISTCHURCH", "SPORT"),
-    (22, "Barrett to captain All Blacks", "REPORTED", "AUCKLAND", "SPORT"),
-    (23, "Vietnam seeks US trade deal", "REPORTED", "HANOI", "BUSINESS"),
-    (24, "TEPCO bets \u00a510.2T on grids", "REPORTED", "TOKYO", "BUSINESS"),
-    (25, "Java mine toll rises to 16", "REPORTED", "BANDUNG", "WORLD"),
-    (26, "Venezuela: debt unsustainable", "REPORTED", "CARACAS", "BUSINESS"),
-    (27, "Chile's mandatory vote", "REPORTED", "SANTIAGO", "POLITICS"),
-    (28, "Hamas official among 8 killed", "REPORTED", "GAZA CITY", "WORLD"),
-    (29, "Judges: drop Netanyahu case", "REPORTED", "JERUSALEM", "POLITICS"),
-    (30, "Hamas weighs Gaza response", "REPORTED", "GAZA CITY", "WORLD"),
-    (31, "Oil heads for weekly gain", "REPORTED", "DUBAI", "BUSINESS"),
-    (32, "Ghana MP queries frozen funds", "REPORTED", "ACCRA", "POLITICS"),
-    (33, "57m fake calls in 2025", "REPORTED", "ABUJA", "WORLD"),
-    (34, "300+ Russians killed in Mali", "REPORTED", "BAMAKO", "WORLD"),
-    (35, "Zimbabwe bids for UN event", "REPORTED", "HARARE", "WORLD"),
-    (36, "Audi profit slides on China", "REPORTED", "INGOLSTADT", "BUSINESS"),
+    (4, "FCC broke law over ABC", "REPORTED", "WASHINGTON", "POLITICS"),
+    (5, "Inmate hunt goes on", "REPORTED", "NEW MEXICO", "WORLD"),
+    (6, "Black Friday deals deepen", "REPORTED", "NEW YORK", "BUSINESS"),
+    (7, "AI models keep hack skills", "REPORTED", "SAN FRANCISCO", "TECH"),
+    (8, "Goldman warns GPU rent", "REPORTED", "NEW YORK", "BUSINESS"),
+    (9, "US to end $4B Israel aid", "REPORTED", "WASHINGTON", "POLITICS"),
+    (10, "UK migration hits 1997 low", "REPORTED", "LONDON", "POLITICS"),
+    (11, "Knifeman guilty, 14 counts", "CONFIRMED", "HUNTINGDON", "WORLD"),
+    (12, "French students to protest", "REPORTED", "PARIS", "POLITICS"),
+    (13, "M\u00e9lenchon heads to Berlin", "REPORTED", "BERLIN", "POLITICS"),
+    (14, "EU court sets cage timeline", "OFFICIAL", "LUXEMBOURG", "WORLD"),
+    (15, "Chess Game 3 ends in draw", "ONGOING", "GENEVA", "SPORT"),
+    (16, "Tube drivers strike 8 days", "REPORTED", "LONDON", "WORLD"),
+    (17, "Audi profit slides on China", "REPORTED", "INGOLSTADT", "BUSINESS"),
+    (18, "Mayon eruption fears grow", "REPORTED", "MANILA", "WORLD"),
+    (19, "Bench must confirm seizures", "CONFIRMED", "NEW DELHI", "WORLD"),
+    (20, "Vietnam seeks US trade deal", "REPORTED", "HANOI", "BUSINESS"),
+    (21, "TEPCO bets \u00a510.2T on grids", "REPORTED", "TOKYO", "BUSINESS"),
+    (22, "Java mine toll rises to 16", "REPORTED", "BANDUNG", "WORLD"),
+    (23, "Kazakhstan hosts Russian AI", "REPORTED", "ASTANA", "TECH"),
+    (24, "NZ vote hangs parliament", "REPORTED", "WELLINGTON", "POLITICS"),
+    (25, "NZ dig in on day one", "CONFIRMED", "CHRISTCHURCH", "SPORT"),
+    (26, "Barrett leads All Blacks", "REPORTED", "AUCKLAND", "SPORT"),
+    (27, "Sydney jets in near-miss", "REPORTED", "SYDNEY", "WORLD"),
+    (28, "Lyon set to be dropped", "REPORTED", "PERTH", "SPORT"),
+    (29, "Caracas: debt unsustainable", "REPORTED", "CARACAS", "BUSINESS"),
+    (30, "Chile's mandatory vote", "REPORTED", "SANTIAGO", "POLITICS"),
+    (31, "Ecuador floods kill 30", "REPORTED", "BABAHOYO", "WORLD"),
+    (32, "Hamas man among 8 killed", "REPORTED", "GAZA CITY", "WORLD"),
+    (33, "Drop Netanyahu case", "REPORTED", "JERUSALEM", "POLITICS"),
+    (34, "Hamas weighs Gaza response", "REPORTED", "GAZA CITY", "WORLD"),
+    (35, "Ghana MP queries funds", "REPORTED", "ACCRA", "POLITICS"),
+    (36, "57m fake calls in 2025", "REPORTED", "ABUJA", "WORLD"),
+    (37, "300+ Russians die in Mali", "REPORTED", "BAMAKO", "WORLD"),
+    (38, "Harare bids for UN event", "REPORTED", "HARARE", "WORLD"),
 ]
 
 
@@ -506,7 +509,7 @@ def compose():
 
     # stat strip
     stat = load_font(SANS_B, 17)
-    strip = "36 STORIES  \u00b7  6 REGIONS  \u00b7  3 LEADS  \u00b7  0 FROM ANOTHER DAY"
+    strip = "38 STORIES  \u00b7  7 REGIONS  \u00b7  3 LEADS  \u00b7  0 FROM ANOTHER DAY"
     d.text(((PAGE_W - measure(d, strip, stat)) / 2, 99), strip, font=stat,
            fill=INK)
     d.line([LEFT, 116, RIGHT, 116], fill=INK, width=2)
@@ -521,7 +524,7 @@ def compose():
 
     # three lead panels: rich scene, tag + city, headline, three-line body
     panel_w = (RIGHT - LEFT - 20) // 3
-    top, panel_h, ill_h = 152, 240, 112
+    top, panel_h, ill_h = 152, 228, 100
     for i, lead in enumerate(LEAD_STORIES):
         px = LEFT + i * (panel_w + 10)
         d.rectangle([px, top, px + panel_w, top + panel_h], outline=INK, width=1)
@@ -543,24 +546,24 @@ def compose():
             ty += 14
 
     # IN NUMBERS, confirmed figures only, red bars under each figure
-    section_head(d, LEFT, 400, "IN NUMBERS", "only confirmed figures")
+    section_head(d, LEFT, 388, "IN NUMBERS", "only confirmed figures")
     slot = (RIGHT - LEFT) // 6
     big = load_font(SANS_B, 26)
     cap_face = load_font(SANS, 10)
     for i, (num, cap) in enumerate(NUMBER_CELLS):
         cx = LEFT + i * slot
         nx = cx + (slot - measure(d, num, big)) / 2
-        d.text((nx, 428), num, font=big, fill=RED)
-        d.rectangle([nx, 456, nx + measure(d, num, big), 458], fill=RED)
+        d.text((nx, 414), num, font=big, fill=RED)
+        d.rectangle([nx, 442, nx + measure(d, num, big), 444], fill=RED)
         for j, cl in enumerate(cap.split("\n")):
-            d.text((cx + (slot - measure(d, cl, cap_face)) / 2, 462 + j * 13),
+            d.text((cx + (slot - measure(d, cl, cap_face)) / 2, 448 + j * 13),
                    cl, font=cap_face, fill=SOFT_INK)
         if i:
-            d.line([cx, 430, cx, 482], fill=(200, 190, 170), width=1)
+            d.line([cx, 416, cx, 468], fill=(200, 190, 170), width=1)
 
     # WHERE IT HAPPENED: graticule, continents, numbered dots, compass
-    section_head(d, LEFT, 492, "WHERE IT HAPPENED", "numbers match the story list")
-    mx0, my0, mw, mh = LEFT, 520, RIGHT - LEFT, 90
+    section_head(d, LEFT, 480, "WHERE IT HAPPENED", "numbers match the story list")
+    mx0, my0, mw, mh = LEFT, 506, RIGHT - LEFT, 70
     d.rectangle([mx0, my0, mx0 + mw, my0 + mh], fill=SEA)
     d.rectangle([mx0, my0, mx0 + mw, my0 + mh], outline=INK, width=1)
 
@@ -603,50 +606,66 @@ def compose():
     d.text(((PAGE_W - measure(d, legend, leg_face)) / 2, my0 + mh + 4), legend,
            font=leg_face, fill=INK)
 
-    # ALSO ON: two-line rows -- headline + city/section detail, category glyph
-    section_head(d, LEFT, 634, "ALSO ON 27 NOVEMBER", "33 MORE STORIES")
+    # ALSO ON: three columns, twelve rows -- headline big enough to read at
+    # small size, short headlines, no truncation, label on the detail line
+    section_head(d, LEFT, 600, "ALSO ON 27 NOVEMBER", "35 MORE STORIES")
     num_face = load_font(SANS_B, 13)
-    hl_face = load_font(SANS_B, 12)
+    hl_face = load_font(SANS_B, 15)
     lb_face = load_font(SANS_B, 10)
-    dt_face = load_font(SANS, 9)
+    dt_face = load_font(SANS, 10)
     glyph_face = load_font(SANS, 10)
     col_w = (RIGHT - LEFT - 24) // 3
     row_h = 28
     for idx, (num, headline, label, city, section) in enumerate(ALSO_ITEMS):
-        col, row = idx // 11, idx % 11
+        col, row = idx // 12, idx % 12
         cx = LEFT + col * (col_w + 12)
-        ry = 664 + row * row_h
+        ry = 628 + row * row_h
         glyph, gcolor = SECTION_GLYPH[section]
         d.text((cx, ry + 1), glyph, font=glyph_face, fill=gcolor)
         d.text((cx + 13, ry), str(num), font=num_face, fill=RED)
         hx = cx + 38
-        lw = measure(d, label, lb_face)
-        lx = cx + col_w - lw
-        avail = lx - hx - 8
+        avail = col_w - 38 - 4
         shown = headline
         while shown and measure(d, shown, hl_face) > avail:
             shown = shown.rsplit(" ", 1)[0] + "\u2026"
         d.text((hx, ry), shown, font=hl_face, fill=INK)
-        d.text((lx, ry + 2), label, font=lb_face, fill=TAG_FILL[label])
-        d.text((hx, ry + 14), city + "  \u00b7  " + section, font=dt_face,
+        d.text((hx, ry + 15), city + "  \u00b7  " + section, font=dt_face,
                fill=GREY)
+        lw = measure(d, label, lb_face)
+        d.text((cx + col_w - lw, ry + 14), label, font=lb_face,
+               fill=TAG_FILL[label])
 
-    # footer: how-checked note + bottom line
-    fy = 980
+    # footer: voices, how-checked note, bottom line
+    fy = 970
+    voices_b = load_font(SANS_B, 11)
+    voices = load_font(SANS, 11)
+    d.text((LEFT, fy), "VOICES \u2014 ", font=voices_b, fill=RED)
+    pre_v = measure(d, "VOICES \u2014 ", voices_b)
+    quote = ("\u201cWe are going to do everything we can to make sure that "
+             "there is a stable government for New Zealand.\u201d \u2014 "
+             "Qiulae Wong, Opportunity Party leader.")
+    vlines = wrap_lines(d, quote, voices, RIGHT - LEFT - pre_v)
+    d.text((LEFT + pre_v, fy), vlines[0], font=voices, fill=SOFT_INK)
+    if len(vlines) > 1:
+        d.text((LEFT, fy + 14), vlines[1], font=voices, fill=SOFT_INK)
+    fy2 = fy + 14
     foot_b = load_font(SANS_B, 12)
     foot = load_font(SANS, 12)
-    d.text((LEFT, fy), "HOW THIS PAGE WAS CHECKED \u2014 ", font=foot_b, fill=INK)
+    d.text((LEFT, fy2), "HOW THIS PAGE WAS CHECKED \u2014 ", font=foot_b, fill=INK)
     pre = measure(d, "HOW THIS PAGE WAS CHECKED \u2014 ", foot_b)
     rest = ("Each story was checked against reporting dated 27 November 2026. "
-            "Claims are labelled CLAIM, official announcements OFFICIAL, "
-            "ongoing events ONGOING.")
+            "CLAIM = claim, OFFICIAL = announcement, ONGOING = ongoing. "
+            "Left out: Steelers cut Rodgers (25 Nov), Lille beat Bayern "
+            "(25 Nov).")
     lines = wrap_lines(d, rest, foot, RIGHT - LEFT - pre)
-    d.text((LEFT + pre, fy), lines[0], font=foot, fill=SOFT_INK)
+    d.text((LEFT + pre, fy2), lines[0], font=foot, fill=SOFT_INK)
     if len(lines) > 1:
-        d.text((LEFT, fy + 15), lines[1], font=foot, fill=SOFT_INK)
+        d.text((LEFT, fy2 + 15), lines[1], font=foot, fill=SOFT_INK)
+    if len(lines) > 2:
+        d.text((LEFT, fy2 + 30), lines[2], font=foot, fill=SOFT_INK)
     bot = load_font(SANS_B, 12)
-    bottom = "27 NOVEMBER 2026  \u00b7  THE WORLD IN ONE DAY  \u00b7  36 STORIES, 6 REGIONS"
-    d.text(((PAGE_W - measure(d, bottom, bot)) / 2, fy + 32), bottom,
+    bottom = "27 NOVEMBER 2026  \u00b7  THE WORLD IN ONE DAY  \u00b7  38 STORIES, 7 REGIONS"
+    d.text(((PAGE_W - measure(d, bottom, bot)) / 2, fy2 + 28), bottom,
            font=bot, fill=INK)
     return page
 
